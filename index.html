@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="description" content="Dimas Ongky Cahyani — retail & F&B operations background, crypto community moderator and node operator from Trenggalek, Indonesia." />
+<link rel="icon" href="data:," />
+<title>Dimas Ongky Cahyani</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#edf1ec; --surface:#f8faf7; --ink:#101613; --muted:#526057;
+    --line:#c9d4c9; --accent:#0c7a45; --accent-ink:#ffffff; --pop:#e86a17;
+    --chip:#dde8dd; --shadow:0 18px 40px rgba(16,38,24,.10);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0c110e; --surface:#141b16; --ink:#eef4ee; --muted:#a7b8ab;
+      --line:#2a382e; --accent:#3ecf7f; --accent-ink:#07130b; --pop:#ff8a3d;
+      --chip:#1d2a20; --shadow:0 18px 40px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{animation:none!important;transition:none!important} }
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Archivo",system-ui,sans-serif; line-height:1.55;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  a{color:inherit}
+  button{font:inherit;cursor:pointer}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+
+  /* top bar */
+  .topbar{
+    position:sticky;top:0;z-index:20;
+    background:color-mix(in srgb,var(--bg) 88%,transparent);
+    backdrop-filter:blur(10px); border-bottom:1px solid var(--line);
+  }
+  .topbar-in{display:flex;align-items:center;gap:14px;min-height:60px}
+  .mono{font-family:"IBM Plex Mono",monospace}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.02em;text-decoration:none;min-height:44px}
+  .mark{
+    width:36px;height:36px;border-radius:10px;background:var(--ink);color:var(--bg);
+    display:grid;place-items:center;font-size:14px;font-weight:900;letter-spacing:.02em;flex:none;
+  }
+  nav.main{margin-left:auto;display:flex;gap:4px;align-items:center}
+  nav.main a{
+    text-decoration:none;font-weight:600;font-size:14px;color:var(--muted);
+    padding:10px 12px;border-radius:999px;min-height:40px;display:inline-flex;align-items:center;
+  }
+  nav.main a:hover{color:var(--ink);background:var(--chip)}
+  .lang{
+    display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--surface);flex:none;
+  }
+  .lang button{
+    border:0;background:transparent;color:var(--muted);font-weight:700;font-size:13px;
+    padding:0 14px;min-height:40px;min-width:48px;
+  }
+  .lang button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+  .brand span:last-child{white-space:nowrap}
+  @media (max-width:640px){
+    nav.main a{display:none} nav.main a.keep{display:inline-flex;padding:10px 8px}
+    .brand{font-size:15px;gap:8px}
+    .lang button{padding:0 11px;min-width:44px}
+    .topbar-in{gap:8px}
+  }
+
+  /* hero */
+  .hero{position:relative;overflow:hidden;padding:56px 0 44px}
+  .contours{position:absolute;inset:0;opacity:.5;pointer-events:none}
+  .hero-in{position:relative}
+  .status{
+    display:inline-flex;align-items:center;gap:8px;background:var(--surface);
+    border:1px solid var(--line);border-radius:999px;padding:7px 14px 7px 10px;
+    font-size:13px;font-weight:600;box-shadow:var(--shadow);
+  }
+  .dot{width:9px;height:9px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 22%,transparent)}
+  h1{
+    margin:22px 0 0;font-size:clamp(44px,9vw,92px);line-height:.98;
+    letter-spacing:-.035em;font-weight:900;max-width:12ch;
+  }
+  h1 .thin{display:block;color:var(--muted);font-weight:700}
+  .role-line{
+    margin:20px 0 0;font-size:clamp(18px,3.4vw,25px);font-weight:700;letter-spacing:-.01em;max-width:34ch;
+  }
+  .role-line em{font-style:normal;color:var(--accent)}
+  .lede{margin:14px 0 0;color:var(--muted);font-size:17px;max-width:58ch}
+  .cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+  .btn{
+    display:inline-flex;align-items:center;gap:9px;text-decoration:none;font-weight:700;font-size:15px;
+    padding:13px 20px;border-radius:999px;min-height:48px;border:1px solid var(--ink);
+    transition:transform .15s ease, background .15s ease;
+  }
+  .btn:hover{transform:translateY(-1px)}
+  .btn.primary{background:var(--ink);color:var(--bg)}
+  .btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+  .btn.ghost:hover{background:var(--surface)}
+  .facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:34px}
+  .fact{
+    background:var(--surface);border:1px solid var(--line);border-radius:14px;
+    padding:12px 16px;min-width:150px;flex:1 1 150px;
+  }
+  .fact b{display:block;font-size:16px;letter-spacing:-.01em}
+  .fact span{font-size:12.5px;color:var(--muted);font-family:"IBM Plex Mono",monospace}
+
+  /* marquee strip */
+  .strip{background:var(--ink);color:var(--bg);overflow:hidden;padding:13px 0}
+  .strip-track{display:flex;gap:0;width:max-content;animation:slide 26s linear infinite}
+  .strip span{font-family:"IBM Plex Mono",monospace;font-size:13.5px;font-weight:600;letter-spacing:.06em;padding:0 18px;white-space:nowrap}
+  .strip span::after{content:"✦";margin-left:36px;color:var(--pop)}
+  @keyframes slide{to{transform:translateX(-50%)}}
+
+  section{padding:58px 0 6px}
+  .sec-head{display:flex;align-items:baseline;gap:16px;margin-bottom:22px}
+  .sec-head .num{font-family:"IBM Plex Mono",monospace;color:var(--pop);font-weight:600;font-size:14px}
+  h2{margin:0;font-size:clamp(28px,5vw,40px);letter-spacing:-.03em;font-weight:850}
+  .sec-sub{color:var(--muted);margin:6px 0 0;max-width:60ch}
+
+  /* about */
+  .about-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:20px}
+  @media (max-width:760px){.about-grid{grid-template-columns:1fr}}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:26px;box-shadow:var(--shadow)}
+  .card p{margin:0 0 14px;font-size:16.5px}
+  .card p:last-child{margin-bottom:0}
+  .card p strong{color:var(--accent)}
+  .id-list{list-style:none;margin:0;padding:0;display:grid;gap:0}
+  .id-list li{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px dashed var(--line);font-size:15px}
+  .id-list li:last-child{border-bottom:0;padding-bottom:0}
+  .id-list li:first-child{padding-top:0}
+  .id-list .k{color:var(--muted);font-family:"IBM Plex Mono",monospace;font-size:13px;padding-top:2px}
+  .id-list .v{font-weight:700;text-align:right}
+
+  /* experience */
+  .xp{display:grid;gap:14px}
+  .job{
+    display:grid;grid-template-columns:64px 1fr auto;gap:18px;align-items:start;
+    background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:22px 24px;
+  }
+  @media (max-width:640px){.job{grid-template-columns:48px 1fr}.job .tag{grid-column:2;justify-self:start}}
+  .job .ico{
+    width:56px;height:56px;border-radius:16px;display:grid;place-items:center;
+    background:var(--chip);color:var(--accent);flex:none;
+  }
+  @media (max-width:640px){.job .ico{width:44px;height:44px;border-radius:13px}}
+  .job h3{margin:2px 0 2px;font-size:19px;letter-spacing:-.015em}
+  .job .org{font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--pop);font-weight:600}
+  .job p{margin:8px 0 0;color:var(--muted);font-size:15px;max-width:62ch}
+  .tag{
+    font-family:"IBM Plex Mono",monospace;font-size:12px;font-weight:600;
+    border:1px solid var(--line);border-radius:999px;padding:6px 12px;color:var(--muted);white-space:nowrap;
+  }
+
+  /* skills */
+  .skill-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  @media (max-width:860px){.skill-grid{grid-template-columns:1fr 1fr}}
+  @media (max-width:560px){.skill-grid{grid-template-columns:1fr}}
+  .skill{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:22px}
+  .skill h3{margin:0 0 4px;font-size:17px;letter-spacing:-.01em}
+  .skill .hint{color:var(--muted);font-size:13.5px;margin:0 0 16px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{
+    background:var(--chip);border-radius:999px;padding:8px 13px;
+    font-size:13.5px;font-weight:600;min-height:36px;display:inline-flex;align-items:center;
+  }
+
+  /* contact */
+  .contact{
+    margin:58px 0 0;background:var(--ink);color:var(--bg);border-radius:26px;
+    padding:clamp(28px,6vw,52px);position:relative;overflow:hidden;
+  }
+  .contact h2{color:var(--bg);max-width:16ch}
+  .contact p{color:color-mix(in srgb,var(--bg) 72%,transparent);max-width:52ch;margin:14px 0 0;font-size:16.5px}
+  .contact .cta-row{margin-top:26px}
+  .contact .btn.primary{background:var(--bg);color:var(--ink);border-color:var(--bg)}
+  .contact .btn.ghost{color:var(--bg);border-color:color-mix(in srgb,var(--bg) 35%,transparent)}
+  .contact .btn.ghost:hover{background:color-mix(in srgb,var(--bg) 10%,transparent)}
+  .copy-note{font-family:"IBM Plex Mono",monospace;font-size:13px;margin-top:16px;min-height:20px;color:var(--pop)}
+  footer{padding:30px 0 42px;display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;color:var(--muted);font-size:13.5px}
+  footer .mono{font-size:12.5px}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="#top"><span class="mark">DO</span><span>Dimas Ongky</span></a>
+    <nav class="main" aria-label="Sections">
+      <a href="#about" data-i18n="nav_about">About</a>
+      <a href="#experience" data-i18n="nav_xp">Experience</a>
+      <a href="#skills" data-i18n="nav_skills">Skills</a>
+      <a class="keep" href="#contact" data-i18n="nav_contact">Contact</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" id="lang-en" aria-pressed="true">EN</button>
+      <button type="button" id="lang-id" aria-pressed="false">ID</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <svg class="contours" viewBox="0 0 1200 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <g fill="none" stroke="var(--line)" stroke-width="1.4">
+        <path d="M-40 470 C 220 380, 380 520, 640 430 S 1060 330, 1260 420"/>
+        <path d="M-40 420 C 220 330, 380 470, 640 380 S 1060 280, 1260 370"/>
+        <path d="M-40 370 C 220 280, 380 420, 640 330 S 1060 230, 1260 320"/>
+        <path d="M-40 320 C 220 230, 380 370, 640 280 S 1060 180, 1260 270"/>
+        <path d="M-40 270 C 220 180, 380 320, 640 230 S 1060 130, 1260 220"/>
+        <path d="M-40 220 C 220 130, 380 270, 640 180 S 1060 80, 1260 170"/>
+      </g>
+      <circle cx="985" cy="128" r="52" fill="none" stroke="var(--pop)" stroke-width="1.6" opacity=".65"/>
+      <circle cx="985" cy="128" r="5" fill="var(--pop)"/>
+    </svg>
+    <div class="wrap hero-in">
+      <span class="status"><span class="dot"></span><span data-i18n="status">Open to remote work &amp; collaboration</span></span>
+      <h1>Dimas Ongky <span class="thin">Cahyani</span></h1>
+      <p class="role-line" data-i18n-html="role">Retail &amp; F&amp;B operator turned <em>crypto community moderator</em> and node operator.</p>
+      <p class="lede" data-i18n="lede">From the shop floor in Trenggalek, East Java, to running a restaurant and moderating crypto communities online — I bring hands-on operations experience, customer-first instincts, and a builder's curiosity for web3.</p>
+      <div class="cta-row">
+        <a class="btn primary" href="#contact" data-i18n="cta_contact">Get in touch</a>
+        <a class="btn ghost" href="https://github.com/Dhims97" target="_blank" rel="noopener">GitHub · Dhims97 ↗</a>
+      </div>
+      <div class="facts">
+        <div class="fact"><b>Trenggalek</b><span data-i18n="fact_loc">East Java, Indonesia</span></div>
+        <div class="fact"><b data-i18n="fact_edu_b">Vocational school</b><span>SMK</span></div>
+        <div class="fact"><b data-i18n="fact_lang_b">Bahasa Indonesia</b><span data-i18n="fact_lang">native · English working</span></div>
+        <div class="fact"><b>UTC+7</b><span>WIB · Asia/Jakarta</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="strip" aria-hidden="true">
+    <div class="strip-track" id="strip-track"></div>
+  </div>
+
+  <section id="about">
+    <div class="wrap">
+      <div class="sec-head"><span class="num">01</span><h2 data-i18n="about_h">About</h2></div>
+      <div class="about-grid">
+        <div class="card">
+          <p data-i18n-html="about_p1">I started out on the front line of Indonesian retail — crew at <strong>Indomaret</strong> and <strong>Alfamidi</strong>, two of the country's biggest convenience-store chains — where I learned stock discipline, cashier accuracy, and how to keep customers happy on the busiest days.</p>
+          <p data-i18n-html="about_p2">Then I opened and ran my own <strong>restaurant business</strong>, handling everything from daily operations and suppliers to serving customers myself. Running a business end-to-end taught me ownership: if something breaks, you fix it.</p>
+          <p data-i18n-html="about_p3">Today I work in the <strong>crypto ecosystem</strong> as a community moderator and node operator, and I stay active hunting airdrops and testing new protocols. I'm now building toward digital and remote work — bringing the same work ethic from the shop floor to online teams.</p>
+        </div>
+        <div class="card">
+          <ul class="id-list">
+            <li><span class="k" data-i18n="id_name_k">NAME</span><span class="v">Dimas Ongky Cahyani</span></li>
+            <li><span class="k" data-i18n="id_loc_k">BASED IN</span><span class="v">Trenggalek, Jawa Timur</span></li>
+            <li><span class="k" data-i18n="id_edu_k">EDUCATION</span><span class="v">SMK</span></li>
+            <li><span class="k">GITHUB</span><span class="v">Dhims97</span></li>
+            <li><span class="k">LINKEDIN</span><span class="v">dhims97</span></li>
+            <li><span class="k" data-i18n="id_focus_k">FOCUS</span><span class="v" data-i18n="id_focus_v">Ops · Community · Web3</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="wrap">
+      <div class="sec-head"><span class="num">02</span><h2 data-i18n="xp_h">Experience</h2></div>
+      <p class="sec-sub" data-i18n="xp_sub" style="margin-bottom:22px">Five chapters, one thread: serving people well and keeping operations running.</p>
+      <div class="xp" id="xp-list"></div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="wrap">
+      <div class="sec-head"><span class="num">03</span><h2 data-i18n="skills_h">Skills</h2></div>
+      <p class="sec-sub" data-i18n="skills_sub" style="margin-bottom:22px">What I can bring to a team, grouped by where I learned it.</p>
+      <div class="skill-grid" id="skill-grid"></div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="contact" id="contact">
+      <h2 data-i18n="contact_h">Let's work together.</h2>
+      <p data-i18n="contact_p">Open to remote roles in operations, community moderation, and web3 support — and to collaborations that need someone reliable on the ground in Indonesia. The fastest way to reach me is email.</p>
+      <div class="cta-row">
+        <a class="btn primary" href="mailto:dhimastandreas97@gmail.com">dhimastandreas97@gmail.com</a>
+        <button class="btn ghost" type="button" id="copy-email" data-i18n="copy_btn">Copy email</button>
+        <a class="btn ghost" href="https://github.com/Dhims97" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+      <p class="copy-note" id="copy-note" role="status" aria-live="polite"></p>
+    </div>
+    <footer>
+      <span>© 2026 Dimas Ongky Cahyani</span>
+      <span class="mono" data-i18n="footer_note">Trenggalek, East Java · UTC+7</span>
+    </footer>
+  </div>
+</main>
+
+<script>
+var ICONS = {
+  store:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7l1.2-3h13.6L20 7"/><path d="M4 7a2.6 2.6 0 0 0 5.3 0A2.6 2.6 0 0 0 14.7 7 2.6 2.6 0 0 0 20 7"/><path d="M5.5 12v8h13v-8"/><path d="M9.5 20v-5h5v5"/></svg>',
+  food:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17h16"/><path d="M5 17a7 7 0 0 1 14 0"/><path d="M12 10V8"/><circle cx="12" cy="6.5" r="1.3"/><path d="M3 20h18"/></svg>',
+  chat:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-8 8H4l2.2-3.1A8 8 0 1 1 21 12z"/><path d="M8.5 11h7M8.5 14h4"/></svg>',
+  node:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.4"/><circle cx="5" cy="19" r="2.4"/><circle cx="19" cy="19" r="2.4"/><path d="M12 7.4 6.2 16.8M12 7.4l5.8 9.4M7.4 19h9.2"/></svg>',
+  drop:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5 6 12a6.4 6.4 0 1 0 12 0z"/><path d="M9.5 14.5a2.8 2.8 0 0 0 2.5 3"/></svg>'
+};
+
+var STR = {
+  en:{
+    nav_about:"About", nav_xp:"Experience", nav_skills:"Skills", nav_contact:"Contact",
+    status:"Open to remote work & collaboration",
+    role:'Retail &amp; F&amp;B operator turned <em>crypto community moderator</em> and node operator.',
+    lede:"From the shop floor in Trenggalek, East Java, to running a restaurant and moderating crypto communities online — I bring hands-on operations experience, customer-first instincts, and a builder's curiosity for web3.",
+    cta_contact:"Get in touch",
+    fact_loc:"East Java, Indonesia", fact_edu_b:"Vocational school",
+    fact_lang_b:"Bahasa Indonesia", fact_lang:"native · English working",
+    about_h:"About",
+    about_p1:'I started out on the front line of Indonesian retail — crew at <strong>Indomaret</strong> and <strong>Alfamidi</strong>, two of the country\'s biggest convenience-store chains — where I learned stock discipline, cashier accuracy, and how to keep customers happy on the busiest days.',
+    about_p2:'Then I opened and ran my own <strong>restaurant business</strong>, handling everything from daily operations and suppliers to serving customers myself. Running a business end-to-end taught me ownership: if something breaks, you fix it.',
+    about_p3:'Today I work in the <strong>crypto ecosystem</strong> as a community moderator and node operator, and I stay active hunting airdrops and testing new protocols. I\'m now building toward digital and remote work — bringing the same work ethic from the shop floor to online teams.',
+    id_name_k:"NAME", id_loc_k:"BASED IN", id_edu_k:"EDUCATION", id_focus_k:"FOCUS", id_focus_v:"Ops · Community · Web3",
+    xp_h:"Experience", xp_sub:"Five chapters, one thread: serving people well and keeping operations running.",
+    skills_h:"Skills", skills_sub:"What I can bring to a team, grouped by where I learned it.",
+    contact_h:"Let's work together.",
+    contact_p:"Open to remote roles in operations, community moderation, and web3 support — and to collaborations that need someone reliable on the ground in Indonesia. The fastest way to reach me is email.",
+    copy_btn:"Copy email", copied:"Copied — dhimastandreas97@gmail.com", copy_fail:"Copy failed — the address is shown above.",
+    footer_note:"Trenggalek, East Java · UTC+7",
+    strip:["RETAIL OPERATIONS","F&B BUSINESS","COMMUNITY MODERATION","NODE OPERATOR","AIRDROP HUNTER","CUSTOMER SERVICE"],
+    jobs:[
+      {icon:"store",tag:"Retail",title:"Store Crew",org:"Indomaret · Alfamidi",
+       body:"Front-line crew at two of Indonesia's largest convenience-store chains: cashier duty, stocking and inventory checks, store cleanliness, and serving a steady stream of customers with speed and a smile."},
+      {icon:"food",tag:"F&B",title:"Restaurant Owner-Operator",org:"Own business",
+       body:"Opened and ran my own restaurant — daily operations, purchasing and suppliers, cash handling, and serving customers directly. Full ownership of the business, from opening the doors to closing the books."},
+      {icon:"chat",tag:"Web3",title:"Crypto Community Moderator",org:"Crypto projects",
+       body:"Moderating online crypto communities: answering member questions, keeping discussions on track, spotting spam and scams, and helping newcomers find their footing."},
+      {icon:"node",tag:"Web3",title:"Node Operator",org:"Crypto networks",
+       body:"Running and maintaining nodes for crypto networks — setup, monitoring uptime, and applying updates so the network stays healthy and my node stays in good standing."},
+      {icon:"drop",tag:"Web3",title:"Airdrop Hunter & Early Tester",org:"Crypto ecosystem",
+       body:"Actively exploring new protocols early: testing products, completing on-chain tasks, and tracking airdrop opportunities across the ecosystem."}
+    ],
+    skills:[
+      {h:"Operations & Retail",hint:"From Indomaret, Alfamidi & my restaurant",items:["Customer service","Cashier & cash handling","Stock & inventory","Daily operations","Supplier coordination","Problem solving on the spot"]},
+      {h:"Community & Web3",hint:"From moderating and running nodes",items:["Community moderation","Scam & spam detection","Node operation","On-chain tasks","Airdrop research","New protocol testing"]},
+      {h:"Working Style",hint:"How I show up, anywhere",items:["Reliable & punctual","Fast learner","Works independently","Bahasa Indonesia (native)","English (working)","Based in UTC+7"]}
+    ]
+  },
+  id:{
+    nav_about:"Tentang", nav_xp:"Pengalaman", nav_skills:"Keahlian", nav_contact:"Kontak",
+    status:"Terbuka untuk kerja remote & kolaborasi",
+    role:'Operator retail &amp; kuliner yang kini jadi <em>moderator komunitas crypto</em> dan operator node.',
+    lede:"Dari lantai toko di Trenggalek, Jawa Timur, sampai menjalankan restoran sendiri dan memoderasi komunitas crypto secara online — saya membawa pengalaman operasional langsung, insting melayani pelanggan, dan rasa penasaran builder di dunia web3.",
+    cta_contact:"Hubungi saya",
+    fact_loc:"Jawa Timur, Indonesia", fact_edu_b:"Sekolah kejuruan",
+    fact_lang_b:"Bahasa Indonesia", fact_lang:"asli · Inggris kerja",
+    about_h:"Tentang",
+    about_p1:'Saya mulai dari garis depan retail Indonesia — crew di <strong>Indomaret</strong> dan <strong>Alfamidi</strong>, dua jaringan minimarket terbesar di negeri ini — tempat saya belajar disiplin stok, ketelitian kasir, dan cara membuat pelanggan tetap senang di hari tersibuk sekalipun.',
+    about_p2:'Lalu saya membuka dan menjalankan <strong>usaha restoran</strong> sendiri, menangani semuanya dari operasional harian dan supplier sampai melayani pelanggan langsung. Menjalankan bisnis dari ujung ke ujung mengajarkan saya rasa memiliki: kalau ada yang rusak, kamu yang memperbaikinya.',
+    about_p3:'Hari ini saya bekerja di <strong>ekosistem crypto</strong> sebagai moderator komunitas dan operator node, dan tetap aktif berburu airdrop serta menguji protokol baru. Sekarang saya membangun jalan ke kerja digital dan remote — membawa etos kerja yang sama dari lantai toko ke tim online.',
+    id_name_k:"NAMA", id_loc_k:"BERBASIS DI", id_edu_k:"PENDIDIKAN", id_focus_k:"FOKUS", id_focus_v:"Operasional · Komunitas · Web3",
+    xp_h:"Pengalaman", xp_sub:"Lima bab, satu benang merah: melayani orang dengan baik dan menjaga operasional tetap jalan.",
+    skills_h:"Keahlian", skills_sub:"Yang bisa saya bawa ke sebuah tim, dikelompokkan dari tempat saya mempelajarinya.",
+    contact_h:"Mari bekerja sama.",
+    contact_p:"Terbuka untuk peran remote di operasional, moderasi komunitas, dan dukungan web3 — serta kolaborasi yang butuh orang yang bisa diandalkan di Indonesia. Cara tercepat menghubungi saya adalah email.",
+    copy_btn:"Salin email", copied:"Tersalin — dhimastandreas97@gmail.com", copy_fail:"Gagal menyalin — alamatnya ada di atas.",
+    footer_note:"Trenggalek, Jawa Timur · UTC+7",
+    strip:["OPERASIONAL RETAIL","USAHA KULINER","MODERASI KOMUNITAS","OPERATOR NODE","PEMBURU AIRDROP","LAYANAN PELANGGAN"],
+    jobs:[
+      {icon:"store",tag:"Retail",title:"Crew Toko",org:"Indomaret · Alfamidi",
+       body:"Crew garis depan di dua jaringan minimarket terbesar Indonesia: tugas kasir, penataan dan pengecekan stok, kebersihan toko, dan melayani arus pelanggan yang tak putus dengan cepat dan ramah."},
+      {icon:"food",tag:"Kuliner",title:"Pemilik & Operator Restoran",org:"Usaha sendiri",
+       body:"Membuka dan menjalankan restoran sendiri — operasional harian, pembelian dan supplier, pengelolaan kas, dan melayani pelanggan langsung. Kepemilikan penuh atas bisnis, dari membuka pintu sampai menutup pembukuan."},
+      {icon:"chat",tag:"Web3",title:"Moderator Komunitas Crypto",org:"Project crypto",
+       body:"Memoderasi komunitas crypto online: menjawab pertanyaan anggota, menjaga diskusi tetap pada jalurnya, mendeteksi spam dan penipuan, dan membantu pendatang baru menemukan pijakan."},
+      {icon:"node",tag:"Web3",title:"Operator Node",org:"Jaringan crypto",
+       body:"Menjalankan dan merawat node untuk jaringan crypto — penyiapan, pemantauan uptime, dan penerapan pembaruan agar jaringan tetap sehat dan node saya tetap dalam status baik."},
+      {icon:"drop",tag:"Web3",title:"Pemburu Airdrop & Penguji Awal",org:"Ekosistem crypto",
+       body:"Aktif menjelajahi protokol baru sejak awal: menguji produk, menyelesaikan tugas on-chain, dan melacak peluang airdrop di seluruh ekosistem."}
+    ],
+    skills:[
+      {h:"Operasional & Retail",hint:"Dari Indomaret, Alfamidi & restoran saya",items:["Layanan pelanggan","Kasir & pengelolaan kas","Stok & inventaris","Operasional harian","Koordinasi supplier","Memecahkan masalah di tempat"]},
+      {h:"Komunitas & Web3",hint:"Dari moderasi dan menjalankan node",items:["Moderasi komunitas","Deteksi penipuan & spam","Operasi node","Tugas on-chain","Riset airdrop","Pengujian protokol baru"]},
+      {h:"Gaya Kerja",hint:"Cara saya hadir, di mana pun",items:["Bisa diandalkan & tepat waktu","Cepat belajar","Bekerja mandiri","Bahasa Indonesia (asli)","Bahasa Inggris (kerja)","Berbasis di UTC+7"]}
+    ]
+  }
+};
+
+var lang = "en";
+function render(){
+  var s = STR[lang];
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-i18n]").forEach(function(el){
+    var k = el.getAttribute("data-i18n");
+    if (s[k]) el.textContent = s[k];
+  });
+  document.querySelectorAll("[data-i18n-html]").forEach(function(el){
+    var k = el.getAttribute("data-i18n-html");
+    if (s[k]) el.innerHTML = s[k];
+  });
+  var strip = document.getElementById("strip-track");
+  var seq = s.strip.map(function(t){ return "<span>"+t+"</span>"; }).join("");
+  strip.innerHTML = seq + seq;
+  document.getElementById("xp-list").innerHTML = s.jobs.map(function(j){
+    return '<article class="job"><div class="ico">'+ICONS[j.icon]+'</div>'+
+      '<div><div class="org">'+j.org+'</div><h3>'+j.title+'</h3><p>'+j.body+'</p></div>'+
+      '<span class="tag">'+j.tag+'</span></article>';
+  }).join("");
+  document.getElementById("skill-grid").innerHTML = s.skills.map(function(g){
+    return '<div class="skill"><h3>'+g.h+'</h3><p class="hint">'+g.hint+'</p><div class="chips">'+
+      g.items.map(function(i){ return '<span class="chip">'+i+'</span>'; }).join("")+
+      '</div></div>';
+  }).join("");
+  document.getElementById("lang-en").setAttribute("aria-pressed", lang==="en" ? "true" : "false");
+  document.getElementById("lang-id").setAttribute("aria-pressed", lang==="id" ? "true" : "false");
+  document.getElementById("copy-note").textContent = "";
+}
+document.getElementById("lang-en").addEventListener("click", function(){ lang="en"; render(); });
+document.getElementById("lang-id").addEventListener("click", function(){ lang="id"; render(); });
+document.getElementById("copy-email").addEventListener("click", function(){
+  var note = document.getElementById("copy-note");
+  var email = "dhimastandreas97@gmail.com";
+  function done(ok){ note.textContent = ok ? STR[lang].copied : STR[lang].copy_fail; }
+  if (navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(email).then(function(){done(true);}, function(){done(false);});
+  } else {
+    var ta = document.createElement("textarea");
+    ta.value = email; document.body.appendChild(ta); ta.select();
+    try { done(document.execCommand("copy")); } catch(e){ done(false); }
+    document.body.removeChild(ta);
+  }
+});
+render();
+</script>
+</body>
+</html>
