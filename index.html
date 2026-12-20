@@ -120,10 +120,21 @@ section{padding:72px 0}
 .tier li{display:flex;gap:10px}
 .tier li i{width:8px;height:8px;border-radius:50%;background:var(--yellow);flex:none;margin-top:8px}
 .tier .btn{width:100%}
-.note{margin-top:24px;color:var(--muted);font-size:.95rem;max-width:52em}
-.note b{color:var(--cream)}
-.note a{color:var(--yellow);font-weight:700;text-decoration:none}
-.note a:hover{text-decoration:underline}
+.extra{margin-top:44px;background:var(--cream);color:var(--navy-3);border-radius:26px;padding:38px}
+.extra-kicker{display:inline-flex;align-items:center;gap:9px;font-weight:800;font-size:.82rem;letter-spacing:.09em;text-transform:uppercase;color:#c2410c}
+.extra-kicker::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--coral);flex:none}
+.extra h3{font-family:var(--display);font-weight:800;font-size:clamp(1.9rem,5vw,2.7rem);letter-spacing:-.02em;line-height:1.1;margin-top:12px;max-width:16em}
+.extra h3 .cdot{color:var(--coral)}
+.extra .extra-sub{color:#454a73;max-width:42em;font-size:1.04rem;margin-top:12px;font-weight:600}
+.extra-grid{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);margin-top:32px;border-top:2px solid rgba(20,23,46,.16)}
+.extra-grid li{padding:22px 18px 22px 0;border-bottom:2px solid rgba(20,23,46,.16)}
+.extra-grid .n{font-family:var(--display);font-weight:800;font-size:.95rem;color:var(--coral);display:block}
+.extra-grid b{font-family:var(--display);font-weight:800;font-size:1.18rem;letter-spacing:-.01em;line-height:1.2;display:block;margin-top:6px}
+.extra-grid span.desc{display:block;color:#454a73;font-size:.93rem;margin-top:6px;line-height:1.55}
+.extra-cta{display:flex;flex-wrap:wrap;align-items:center;gap:18px;margin-top:32px}
+.extra-cta p{font-weight:700;max-width:30em}
+@media(max-width:900px){.extra-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.extra{padding:28px 22px}.extra-grid li{padding:18px 12px 18px 0}.extra-grid b{font-size:1.05rem}.extra-cta .btn{width:100%}}
 .tabs{display:flex;flex-wrap:wrap;gap:10px;margin-top:34px}
 .tab{appearance:none;border:2px solid var(--line);background:transparent;color:var(--muted);font-family:var(--body);font-weight:800;font-size:.95rem;padding:11px 20px;border-radius:999px;cursor:pointer;min-height:48px;transition:background .15s ease,color .15s ease,border-color .15s ease}
 .tab:hover{color:var(--cream);border-color:var(--yellow)}
@@ -301,7 +312,25 @@ a.channel:hover{background:rgba(42,20,8,.18);transform:translateY(-2px)}
         <a class="btn btn-cream" href="https://wa.me/6285608977520?text=Halo%20DhimLabs%2C%20saya%20mau%20order%20jasa%20Paket%20Lengkap%20(Rp300.000)%20buat%20rapikan%20jualan%20WA%20%26%20IG" target="_blank" rel="noopener">Order via WA</a>
       </article>
     </div>
-    <p class="note"><b>Jasa tambahan</b> — logo &amp; brand kit, katalog WA, presentasi sponsorship, modul/e-book PDF, CV Inggris, website, game, dan bounty kode — tersedia via diskusi singkat. <a href="https://wa.me/6285608977520?text=Halo%20DhimLabs%2C%20saya%20mau%20tanya%20jasa%20tambahan" target="_blank" rel="noopener">Tanya via WA</a></p>
+    <div class="extra">
+      <span class="extra-kicker">Jasa Tambahan</span>
+      <h3>Logo sampai bounty kode, satu pintu WA<span class="cdot">.</span></h3>
+      <p class="extra-sub">Di luar tiga paket di atas, lab juga mengerjakan delapan jasa ini. Ceritakan kebutuhanmu, isi dan harga kita sepakati di awal lewat diskusi singkat.</p>
+      <ul class="extra-grid">
+        <li><span class="n">01</span><b>Logo &amp; Brand Kit</b><span class="desc">Identitas visual satu bahasa: logo, palet warna, banner, dan foto profil.</span></li>
+        <li><span class="n">02</span><b>Katalog WA</b><span class="desc">Etalase WhatsApp yang rapi plus teks penawaran siap kirim ke pembeli.</span></li>
+        <li><span class="n">03</span><b>Presentasi Sponsorship</b><span class="desc">Struktur deck proposal sponsor yang meyakinkan untuk event dan brand.</span></li>
+        <li><span class="n">04</span><b>Modul / E-book PDF</b><span class="desc">Layout modul belajar bersih, enak dibaca di HP maupun dicetak.</span></li>
+        <li><span class="n">05</span><b>CV Inggris</b><span class="desc">CV bahasa Inggris rapi dengan pola kalimat yang benar, siap dilamar.</span></li>
+        <li><span class="n">06</span><b>Website</b><span class="desc">Halaman usaha dan portofolio yang siap dipakai dan gampang dibuka dari HP.</span></li>
+        <li><span class="n">07</span><b>Game</b><span class="desc">Game web yang dibangun dan diuji sampai lolos cek sebelum diserahkan.</span></li>
+        <li><span class="n">08</span><b>Bounty Kode</b><span class="desc">Bounty bangun kode dikerjakan dengan standar riset dulu, uji dulu.</span></li>
+      </ul>
+      <div class="extra-cta">
+        <a class="btn btn-coral" href="https://wa.me/6285608977520?text=Halo%20DhimLabs%2C%20saya%20mau%20tanya%20jasa%20tambahan" target="_blank" rel="noopener">Tanya via WA</a>
+        <p>Sebut jasa yang kamu butuhkan, nanti dibalas dengan isi dan harganya.</p>
+      </div>
+    </div>
   </div>
 </section>
 
